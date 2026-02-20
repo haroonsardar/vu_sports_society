@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Society Notice Board</h2>
+<form method="POST" class="mb-4">
+    <textarea name="content" class="form-control mb-2" placeholder="Write a message..." required></textarea>
+    <button type="submit" class="btn btn-success">Post Message</button>
+</form>
+<div class="list-group">
+    {% for msg in messages %}
+    <div class="list-group-item">
+        <strong>{{ msg.sender.name }} ({{ msg.sender.role }})</strong>
+        <p class="mb-0">{{ msg.content }}</p>
+        <small class="text-muted">{{ msg.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

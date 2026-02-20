@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Profile</h2>
+<form method="POST">
+    <div class="mb-3"><label>Name</label><input type="text" name="name" class="form-control" value="{{ current_user.name }}"></div>
+    {% if current_user.role == 'Participant' %}
+        <div class="mb-3"><label>Past Achievements</label><textarea name="achievements" class="form-control">{{ current_user.past_achievements }}</textarea></div>
+    {% else %}
+        <div class="mb-3"><label>Expertise</label><input type="text" name="expertise" class="form-control" value="{{ current_user.expertise }}"></div>
+        <div class="mb-3"><label>Availability</label><input type="text" name="availability" class="form-control" value="{{ current_user.availability }}"></div>
+    {% endif %}
+    <button class="btn btn-primary">Update Profile</button>
+</form>
+{% endblock %}

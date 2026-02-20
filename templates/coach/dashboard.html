@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Coach Dashboard</h2>
+{% if my_sport %}<p class="text-muted">Coach for: <strong class="text-primary">{{ my_sport.name }}</strong></p>{% endif %}
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-success text-white d-flex justify-content-between">
+                <h5 class="mb-0">My Teams</h5>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('create_team') }}" method="POST" class="mb-3 d-flex">
+                    <input type="text" name="team_name" class="form-control me-2" placeholder="Enter Team Name" required>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </form>
+                <ul class="list-group">
+                    {% for team in teams %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ team.name }} <span class="badge bg-secondary">{{ team.players|length }} Players</span>
+                            <a href="{{ url_for('manage_team', team_id=team.id) }}" class="btn btn-sm btn-info text-white">Manage Players</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white"><h5 class="mb-0">Schedule Event / Match</h5></div>
+            <div class="card-body">
+                <form action="{{ url_for('add_event') }}" method="POST">
+                    <input type="text" name="title" class="form-control mb-2" placeholder="Event Title" required>
+                    <input type="date" name="date" class="form-control mb-2" required>
+                    <textarea name="desc" class="form-control mb-2" placeholder="Details (Venue, Time)"></textarea>
+                    <button class="btn btn-success w-100">Schedule</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

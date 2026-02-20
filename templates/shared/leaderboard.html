@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Teams Leaderboard</h2>
+<table class="table table-bordered">
+    <tr class="bg-dark text-white"><th>Rank</th><th>Team Name</th><th>Sport</th><th>Wins</th></tr>
+    {% for team in teams %}
+    <tr><td>{{ loop.index }}</td><td>{{ team.name }}</td><td>{{ team.sport_id }}</td><td>{{ team.wins }}</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
